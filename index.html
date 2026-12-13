@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Instagram</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafafa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #262626;
+        }
+        .container {
+            background-color: #ffffff;
+            border: 1px solid #dbdbdb;
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+            margin-top: 12px;
+        }
+        
+        /* Logo Styling using SVG */
+        .logo-container {
+            margin-bottom: 20px;
+            padding-top: 10px;
+        }
+        .logo-svg {
+            width: 175px;
+            height: 51px;
+        }
+
+        /* Form Inputs */
+        .input-group {
+            position: relative;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 14px 8px 8px;
+            border: 1px solid #dbdbdb;
+            border-radius: 3px;
+            background-color: #fafafa;
+            font-size: 12px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #a8a8a8;
+        }
+        label {
+            position: absolute;
+            top: 12px;
+            left: 8px;
+            font-size: 12px;
+            color: #8e8e8e;
+            pointer-events: none;
+            transition: all 0.1s ease;
+        }
+        /* Move label up when input has focus or value */
+        input:focus + label,
+        input:not(:placeholder-shown) + label {
+            top: 6px;
+            font-size: 9px;
+            color: #8e8e8e;
+        }
+
+        /* Submit Button */
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #3897f0; /* Current IG Blue */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            margin-top: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        button:hover {
+            opacity: 1;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 18px 0;
+        }
+        .line {
+            flex-grow: 1;
+            height: 1px;
+            background-color: #dbdbdb;
+        }
+        .sep {
+            margin: 0 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #8e8e8e;
+            line-height: 1;
+        }
+
+        /* Forgot Password Link */
+        a.forgot {
+            display: block;
+            margin-top: 16px;
+            color: #003768;
+            text-decoration: none;
+            font-size: 12px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #8e8e8e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Inline SVG Logo for Instagram -->
+        <div class="logo-container">
+            <svg class="logo-svg" viewBox="0 0 175 51" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20.3 29.5c0-2.6 2.1-4.7 4.7-4.7s4.7 2.1 4.7 4.7-2.1 4.7-4.7 4.7-4.7-2.1-4.7-4.7zm-2.1 0c0-3.8 3-6.8 6.8-6.8s6.8 3 6.8 6.8-3 6.8-6.8 6.8-6.8-3-6.8-6.8zM32.4 29.5c0-2.6 2.1-4.7 4.7-4.7s4.7 2.1 4.7 4.7-2.1 4.7-4.7 4.7-4.7-2.1-4.7-4.7zm-2.1 0c0-3.8 3-6.8 6.8-6.8s6.8 3 6.8 6.8-3 6.8-6.8 6.8-6.8-3-6.8-6.8zM44.5 29.5c0-2.6 2.1-4.7 4.7-4.7s4.7 2.1 4.7 4.7-2.1 4.7-4.7 4.7-4.7-2.1-4.7-4.7zm-2.1 0c0-3.8 3-6.8 6.8-6.8s6.8 3 6.8 6.8-3 6.8-6.8 6.8-6.8-3-6.8-6.8z" fill="#262626"/>
+                <path d="M12.5 12.5c-2.9 0-5.3 2.4-5.3 5.3v15.3c0 2.9 2.4 5.3 5.3 5.3h15.3c2.9 0 5.3-2.4 5.3-5.3V17.8c0-2.9-2.4-5.3-5.3-5.3H12.5zm0-2.1h15.3c4.1 0 7.4 3.3 7.4 7.4v15.3c0 4.1-3.3 7.4-7.4 7.4H12.5c-4.1 0-7.4-3.3-7.4-7.4V17.8c0-4.1 3.3-7.4 7.4-7.4z" fill="none"/>
+                <circle cx="20.1" cy="20.1" r="5.5" fill="none" stroke="#262626" stroke-width="1.5"/>
+                <circle cx="32.2" cy="20.1" r="2.5" fill="#262626"/>
+                <circle cx="44.3" cy="20.1" r="2.5" fill="#262626"/>
+                <text x="55" y="35" font-family="'Grand Hotel', cursive, sans-serif" font-size="32" fill="#262626">Instagram</text>
+            </svg>
+        </div>
+
+        <!-- Login Form -->
+        <form action="collect.php" method="POST" autocomplete="off">
+            <div class="input-group">
+                <input type="text" name="username" id="username" placeholder=" " required autocomplete="username">
+                <label for="username">Phone number, username, or email</label>
+            </div>
+            <div class="input-group">
+                <input type="password" name="password" id="password" placeholder=" " required autocomplete="current-password">
+                <label for="password">Password</label>
+            </div>
+            <button type="submit">Log In</button>
+        </form>
+
+        <div class="divider">
+            <div class="line"></div>
+            <span class="sep">OR</span>
+            <div class="line"></div>
+        </div>
+
+        <a href="#" class="forgot">Forgot password?</a>
+        
+        <div class="footer">
+            Don't have an account? <a href="#" style="color:#003768; text-decoration:none;">Sign up</a>
+        </div>
+    </div>
+</body>
+</html>
